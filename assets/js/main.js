@@ -10,7 +10,10 @@
 
   /* ---------- Header and menus ---------- */
   const hdr = $('.hdr'), menu = $('#menu'), burger = $('.hdr__burger'), navBtns = $$('.nav__b');
-  const onScroll = () => hdr.classList.toggle('is-stuck', scrollY > 8);
+  const onScroll = () => {
+    hdr.classList.toggle('is-stuck', scrollY > 8);
+    root.classList.toggle('has-scrolled', scrollY > innerHeight);
+  };
   addEventListener('scroll', onScroll, { passive: true });
   requestAnimationFrame(onScroll);
 
@@ -25,9 +28,13 @@
   const setMenu = open => {
     menu.classList.toggle('is-open', open);
     document.body.classList.toggle('is-locked', open);
+    $('#main').inert = open;
+    $('.ftr').inert = open;
+    $('.tabs').inert = open;
     burger.setAttribute('aria-expanded', open);
     burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    if (!open) closePanels();
+    if (open) menu.scrollTop = 0;
+    else closePanels();
   };
 
   navBtns.forEach(btn => {
@@ -51,12 +58,21 @@
       if (!desktop.matches || e.pointerType !== 'mouse') return;
       timer = setTimeout(() => { delete btn.dataset.hover; setPanel(btn, false); }, 160);
     });
+    item.addEventListener('focusout', e => {
+      if (desktop.matches && !item.contains(e.relatedTarget)) setPanel(btn, false);
+    });
   });
   $$('[data-menu]').forEach(b => b.addEventListener('click', () => {
     const open = !menu.classList.contains('is-open');
     setMenu(open);
     const panel = b.dataset.menu && $(`[aria-controls="${b.dataset.menu}"]`);
-    if (open && panel) { setPanel(panel, true); panel.scrollIntoView({ block: 'start' }); }
+    if (open && panel) {
+      setPanel(panel, true);
+      panel.scrollIntoView({ block: 'start', behavior: 'instant' });
+      panel.focus({ preventScroll: true });
+    } else if (open) {
+      $('.menu__acct').focus({ preventScroll: true });
+    }
   }));
   document.addEventListener('click', e => { if (desktop.matches && !e.target.closest('.nav')) closePanels(); });
   document.addEventListener('keydown', e => {
@@ -67,20 +83,57 @@
   });
   desktop.addEventListener('change', () => setMenu(false));
 
+  /* ---------- Crew photos ---------- */
+  const photos = $('.scene__photos');
+  const frames = $$('img', photos);
+  let photoIndex = 0;
+  const changePhoto = direction => {
+    frames[photoIndex].setAttribute('aria-hidden', 'true');
+    photoIndex = (photoIndex + direction + frames.length) % frames.length;
+    frames[photoIndex].removeAttribute('aria-hidden');
+  };
+  $$('[data-photo]').forEach(btn => {
+    btn.addEventListener('click', () => changePhoto(Number(btn.dataset.photo)));
+  });
+  $('.scene').addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      changePhoto(e.key === 'ArrowLeft' ? -1 : 1);
+    }
+  });
+  let swipeStart;
+  photos.addEventListener('pointerdown', e => {
+    if (e.isPrimary && e.pointerType === 'touch') swipeStart = e;
+  });
+  photos.addEventListener('pointerup', e => {
+    if (e.pointerId !== swipeStart?.pointerId) return;
+    const dx = e.clientX - swipeStart.clientX;
+    const dy = e.clientY - swipeStart.clientY;
+    if (Math.abs(dx) > Math.max(40, Math.abs(dy))) changePhoto(dx < 0 ? 1 : -1);
+    swipeStart = null;
+  });
+  photos.addEventListener('pointercancel', () => { swipeStart = null; });
+
   /* ---------- Booking buttons ----------
      On the live site the booking plugin listens to the same [data-th-open] buttons and
      reads [data-th-address]. When it is present (#th-modal-overlay) it takes over. */
   const book = $('#book');
   document.addEventListener('click', e => {
     const btn = e.target.closest('[data-th-open]');
-    if (!btn || $('#th-modal-overlay')) return;
-    if (menu.classList.contains('is-open')) setMenu(false);
+    if (!btn) return;
+    if (menu.classList.contains('is-open')) { setMenu(false); burger.focus(); }
     closePanels();
+    if ($('#th-modal-overlay')) return;
     // A button that already names its service skips the picker, as on the live site.
     if (btn.dataset.thService) { location.href = `https://booking.tophelpers.com/next/${btn.dataset.thService.replace('_', '-')}/?quick=1`; return; }
     book.showModal();
   });
-  book.addEventListener('click', e => { if (e.target === book || e.target.closest('[data-close]')) book.close(); });
+  book.addEventListener('click', e => {
+    if (e.target.closest('[data-close]')) book.close();
+    if (e.target !== book) return;
+    const { left, top, right, bottom } = book.getBoundingClientRect();
+    if (e.clientX < left || e.clientX > right || e.clientY < top || e.clientY > bottom) book.close();
+  });
   $$('[data-th-address]').forEach(input => input.addEventListener('keydown', e => {
     if (e.key === 'Enter') { e.preventDefault(); input.closest('div').querySelector('[data-th-open]').click(); }
   }));
@@ -140,37 +193,62 @@
     });
     const light = names => {
       pinBox.classList.toggle('is-busy', names.length > 0);
+      pinBox.classList.toggle('is-multiple', names.length > 1);
       pins.forEach((p, n) => p.classList.toggle('is-on', names.includes(n)));
     };
     const input = $('#city-q'), none = $('[data-none]'), all = $('[data-all]'), groups = $$('.dir__g', dir);
     let found = [];
-    links.forEach(a => {
+    const highlightOnFocus = a => {
       a.addEventListener('pointerenter', () => light([a.dataset.city]));
       a.addEventListener('focus', () => light([a.dataset.city]));
       a.addEventListener('pointerleave', () => light(found));
       a.addEventListener('blur', () => light(found));
-    });
+    };
+    links.forEach(highlightOnFocus);
 
     // Cities shown as photo cards above are not in the list, so searching adds them to it.
     const extra = document.createElement('div');
     extra.className = 'dir__g'; extra.hidden = true; extra.append(document.createElement('ul'));
     $('.dir__c', dir).prepend(extra);
     const listed = new Set($$('[data-city]', dir).map(a => a.dataset.city));
-    const showAll = () => { dir.classList.add('is-open'); all.setAttribute('aria-expanded', 'true'); };
-    all.addEventListener('click', () => { showAll(); $('a', dir.querySelector('.dir__g:not([hidden])')).focus({ preventScroll: true }); });
+    const showAll = () => {
+      dir.classList.add('is-open');
+      all.setAttribute('aria-expanded', 'true');
+    };
+    const openLetter = () => {
+      if (groups.some(g => '#' + g.id === location.hash)) showAll();
+    };
+    openLetter();
+    addEventListener('hashchange', openLetter);
+    all.addEventListener('click', () => {
+      showAll();
+      $('a', groups[0]).focus();
+    });
 
     input.addEventListener('input', () => {
       const q = input.value.trim().toLowerCase();
       found = q ? [...cities.keys()].filter(n => n.toLowerCase().split(' ').some((w, k, all) => all.slice(k).join(' ').startsWith(q))) : [];
       dir.classList.toggle('is-find', !!q);
-      if (q) showAll();
       groups.forEach(g => {
         let any = false;
         $$('li', g).forEach(li => { const hit = !q || found.includes($('a', li).dataset.city); li.hidden = !hit; any = any || hit; });
         g.hidden = !any;
       });
       const more = found.filter(n => !listed.has(n)), ul = $('ul', extra);
-      ul.replaceChildren(...more.map(n => { const li = document.createElement('li'), a = document.createElement('a'), b = document.createElement('b'), s = document.createElement('span'); a.href = cities.get(n); b.textContent = n; s.textContent = `Professional moving services around ${n} area.`; a.append(b, s); li.append(a); return li; }));
+      ul.replaceChildren(...more.map(name => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = cities.get(name);
+        a.dataset.city = name;
+        const title = document.createElement('b');
+        title.textContent = name;
+        const description = document.createElement('span');
+        description.textContent = `Professional moving services around ${name} area.`;
+        a.append(title, description);
+        highlightOnFocus(a);
+        li.append(a);
+        return li;
+      }));
       extra.hidden = !more.length;
       none.hidden = !q || found.length > 0;
       light(found);
@@ -178,8 +256,8 @@
     input.addEventListener('keydown', e => { if (e.key === 'Enter' && found.length) location.href = cities.get(found[0]); });
     $$('.abc a').forEach(a => a.addEventListener('click', () => { if (input.value) { input.value = ''; input.dispatchEvent(new Event('input')); } showAll(); }));
   };
-  // The 50 pins are added when the section is about a screen away.
-  if (pinBox && dir) new IntersectionObserver((en, io) => { if (en.some(x => x.isIntersecting)) { io.disconnect(); cityMap(); } }, { rootMargin: '900px 0px' }).observe($('#cities'));
+  // Initialize the directory before the browser follows a city-letter deep link.
+  if (pinBox && dir) cityMap();
 
   /* ---------- Newsletter ----------
      The page has no newsletter endpoint, so the request goes out as an e-mail to support. */

@@ -40,6 +40,8 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c2.5 2 5.4 3 9 3.6v6.1c0 4.8-4.3 8.3-9 10.3-4.7-2-9-5.5-9-10.3V5.6C6.6 5 9.5 4 12 2Z"/><path d="m8.2 11.8 2.6 2.6 5-5.2"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 12V8a2 2 0 0 0-2-2H5a2 2 0 0 1 0-4h12v4M3 4v15a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-3"/><path d="M21 12h-5a2 2 0 0 0 0 4h5z"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
@@ -96,7 +98,7 @@
 <li class="nav__i">
 <button type="button" class="nav__b" aria-expanded="false" aria-controls="nav-company">Company <svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></button>
 <div class="nav__p" id="nav-company"><ul>
-<li><a href="https://tophelpers.com/moving-companies/">Moving Companies<small>Best Moving Companies on TopHelpers</small></a></li>
+<li><a href="https://tophelpers.com/moving-companies/"><span class="nav__desktop">Moving Companies</span><span class="nav__mobile">Best Moving Companies on TopHelpers</span></a></li>
 <li><a href="https://tophelpers.com/referral/">Referral</a></li>
 <li><a href="https://tophelpers.com/company-sign-up/">Join as a Mover</a></li>
 <li><a href="https://tophelpers.com/contact/">Contact us</a></li>
@@ -107,9 +109,8 @@
 <div class="menu__foot"><a class="btn btn--line" href="tel:+1-888-572-4020"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>(888) 572-4020</a><button type="button" class="btn btn--plum" data-th-open>Get my price</button></div>
 </div>
 <div class="hdr__act">
-<a class="hdr__tel" href="tel:+1-888-572-4020" aria-label="Call (888) 572-4020"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span>(888) 572-4020</span></a>
+<a class="hdr__tel" href="tel:+1-888-572-4020" aria-label="Call (888) 572-4020"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></a>
 <a class="hdr__log" href="https://dashboard.tophelpers.com/login">Log In</a>
-<button type="button" class="btn btn--plum btn--s hdr__book" data-th-open>Book Now</button>
 <button type="button" class="hdr__burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu" data-menu><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
 </div>
 </div>
@@ -126,39 +127,62 @@
 <img src="assets/img/hero/orange-county-movers-laguna-beach-1600.webp" srcset="assets/img/hero/orange-county-movers-laguna-beach-1280.webp 1280w, assets/img/hero/orange-county-movers-laguna-beach-1600.webp 1600w, assets/img/hero/orange-county-movers-laguna-beach-2048.webp 2048w" sizes="100vw" alt="Palm trees on the cliffs of Laguna Beach in Orange County, California, early in the morning" width="2048" height="1010" fetchpriority="high">
 </picture>
 <div class="wrap hero__in">
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="https://tophelpers.com/">Home</a></li><li><span aria-current="page">Orange County Movers</span></li></ol></nav>
 <div class="hero__say">
-<p class="hero__place"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Orange County, California · 50 cities</p>
-<h1><span class="h1__a">Orange County Movers</span> <span class="h1__b">Find the Best Local Movers in Orange County</span></h1>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="https://tophelpers.com/">Home</a></li><li><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg><span aria-current="page">Orange County Movers</span></li></ol></nav>
+<h1>
+<span class="h1__a">Orange County <span>Movers<svg class="route" aria-hidden="true" viewBox="0 0 230 84" fill="none">
+<path d="M7 65C59 68 109 50 101 32 92 11 61 53 104 65 132 73 163 65 199 46" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 7" stroke-linecap="round"/>
+<circle cx="7" cy="65" r="5" stroke="currentColor" stroke-width="2.5"/>
+<ellipse cx="204" cy="44" rx="15" ry="4" fill="currentColor" opacity=".16"/>
+<path d="M204 45c-4-6-18-17-18-27a18 18 0 0 1 36 0c0 10-14 21-18 27" fill="currentColor"/>
+<circle cx="204" cy="18" r="6.5" fill="#fff"/>
+</svg><svg class="swoop" aria-hidden="true" viewBox="0 0 306 18" preserveAspectRatio="none"><path fill="currentColor" d="M3 14C69-2 208-5 301 9q10 3-1 4C202 6 85 9 5 18q-9 0-2-4Z"/></svg></span></span>
+<span class="h1__b">Find the Best Local Movers in Orange County</span>
+</h1>
 <p class="hero__lede"><strong>Find. Compare. Hire.</strong> Compare local movers across Orange County by exact price, rating and reviews, then book online in minutes.</p>
-</div>
 <div class="quote">
-<figure class="quote__pic"><img src="assets/img/crew/mover-hand-truck-dresser-480.webp" srcset="assets/img/crew/mover-hand-truck-dresser-480.webp 480w, assets/img/crew/mover-hand-truck-dresser-720.webp 720w, assets/img/crew/mover-hand-truck-dresser-960.webp 960w" sizes="(max-width: 767px) 92vw, 420px" alt="A mover tipping a wrapped dresser on a hand truck" width="960" height="640" decoding="async"><figcaption class="label"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Exact all-in quote before you book</figcaption></figure>
-<div class="quote__f">
-<label class="field" for="hero-address"><span>Moving from</span><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><input id="hero-address" type="text" data-th-address autocomplete="off" placeholder="Your address in Orange County"></label>
-<button type="button" class="btn btn--plum btn--l" data-th-open>Book Now</button>
+<label class="field" for="hero-address"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span>Moving from</span><input id="hero-address" type="text" data-th-address autocomplete="off" placeholder="Your address in Orange County"></label>
+<button type="button" class="btn btn--plum btn--l" data-th-open>Book Now <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+</div>
+<div class="trust">
+<button type="button" class="rate" popovertarget="rt-all" aria-haspopup="dialog">
+<span class="sr">Rating 4.9 out of 5 from 3,902 reviews on TopHelpers and Google: TopHelpers 4.8 from 515 reviews, Google 4.9 from 3387 reviews. Show each rating</span>
+<span class="rate__v" aria-hidden="true"><b>4.9</b><span class="stars" style="--r:4.9"></span><span class="rate__n">(3,902)</span><span class="marks"><span class="mark mark--th"></span><span class="mark mark--g"><svg class="i" aria-hidden="true"><use href="#i-google"/></svg></span></span><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></span></button>
+<a href="https://tophelpers.com/guarantee/"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span>TopHelpers Guarantee up to <b>$1,000</b></span></a>
 </div>
 </div>
-<ul class="trust">
-<li><button type="button" class="rate" popovertarget="rt-all" aria-haspopup="dialog">
-<span class="sr">Rating 4.9 out of 5 from 3,895 reviews on TopHelpers and Google: TopHelpers 4.8 from 515 reviews, Google 4.9 from 3380 reviews. Show each rating</span>
-<span class="rate__v" aria-hidden="true"><b>4.9</b><span class="stars" style="--r:4.9"></span><span class="rate__n">(3,895)</span><span class="marks"><span class="mark mark--th"></span><span class="mark mark--g"><svg class="i" aria-hidden="true"><use href="#i-google"/></svg></span></span><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></span></button></li>
-<li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span><b>120+</b> moving companies</span></li>
-<li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><a href="https://tophelpers.com/guarantee/">TopHelpers Guarantee up to <b>$1,000</b></a></li>
-</ul>
+<div class="scene" role="region" aria-label="Local moving crews" aria-roledescription="carousel">
+<a class="scene__place" href="#cities"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Orange County, California &middot; 50 cities</a>
+<div class="scene__frame">
+<div class="scene__photos" aria-live="polite">
+<img src="assets/img/crew/loading-truck.jpg" fetchpriority="high" width="963" height="1280" alt="JFK movers carrying wrapped furniture up a truck ramp">
+<img src="assets/img/crew/saving-moving-home.jpg" width="1080" height="1080" decoding="async" fetchpriority="low" alt="Saving Moving crew unloading furniture on a neighborhood sidewalk" aria-hidden="true">
+<img src="assets/img/crew/moving-fleet.jpg" width="1280" height="960" decoding="async" fetchpriority="low" alt="JFK moving trucks parked outside a California home" aria-hidden="true">
+</div>
+<div class="scene__controls">
+<button type="button" data-photo="-1" aria-label="Previous photo"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button>
+<button type="button" data-photo="1" aria-label="Next photo"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+</div>
+</div>
+<a class="scene__badge" href="#movers">
+<svg class="i" aria-hidden="true"><use href="#i-truck"/></svg>
+<span><b>120+ moving companies</b>Exact all-in quote before you book</span>
+</a>
+</div>
 </div>
 </section>
 
 <!-- ===== Movers serving Orange County ===== -->
-<section class="sec top4">
+<section class="sec top4" id="movers">
 <div class="wrap">
-<div class="shead"><h2>Movers Serving Orange County</h2><a class="link" href="https://tophelpers.com/moving-companies">Discover More Movers <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+<div class="shead"><h2>Movers Serving <span>Orange County</span></h2><a class="link" href="https://tophelpers.com/moving-companies">Discover More Movers <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
 <ul class="cards">
 <li class="mv mv--card">
+<img class="mv__cover" src="assets/img/crew/saving-moving-crew-620.webp" alt="" width="620" height="413" loading="lazy" decoding="async">
 <a class="mv__pic" href="https://tophelpers.com/company/saving-moving-1/" tabindex="-1" aria-hidden="true"><img src="assets/img/movers/saving-moving-176.webp" alt="Saving Moving" width="176" height="176" loading="lazy" decoding="async"></a>
 <div class="mv__id"><a class="mv__name" href="https://tophelpers.com/company/saving-moving-1/">Saving Moving</a><button type="button" class="rate" popovertarget="rt-saving" aria-haspopup="dialog">
-<span class="sr">Rating 4.8 out of 5 from 402 reviews on TopHelpers and Google: TopHelpers 4.9 from 25 reviews, Google 4.8 from 377 reviews. Show each rating</span>
-<span class="rate__v" aria-hidden="true"><b>4.8</b><span class="stars" style="--r:4.8"></span><span class="rate__n">(402)</span><span class="marks"><span class="mark mark--th"></span><span class="mark mark--g"><svg class="i" aria-hidden="true"><use href="#i-google"/></svg></span></span><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></span></button></div>
+<span class="sr">Rating 4.8 out of 5 from 404 reviews on TopHelpers and Google: TopHelpers 4.9 from 25 reviews, Google 4.8 from 379 reviews. Show each rating</span>
+<span class="rate__v" aria-hidden="true"><b>4.8</b><span class="stars" style="--r:4.8"></span><span class="rate__n">(404)</span><span class="marks"><span class="mark mark--th"></span><span class="mark mark--g"><svg class="i" aria-hidden="true"><use href="#i-google"/></svg></span></span><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></span></button></div>
 <div class="mv__facts"><ul class="facts">
 <li><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg><span class="sr">Founded</span> 2021</li>
 <li><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span>Serves the area: <b>92503</b></span></li>
@@ -167,6 +191,7 @@
 <button type="button" class="btn btn--line mv__cta" data-th-open data-th-service="moving">See availability and pricing</button>
 </li>
 <li class="mv mv--card">
+<img class="mv__cover" src="assets/img/crew/zeta-moving-crew-truck-620.webp" alt="" width="620" height="413" loading="lazy" decoding="async">
 <a class="mv__pic" href="https://tophelpers.com/company/zeta-moving-company/" tabindex="-1" aria-hidden="true"><img src="assets/img/movers/zeta-moving-company-176.webp" alt="Zeta Moving Company" width="176" height="176" loading="lazy" decoding="async"></a>
 <div class="mv__id"><a class="mv__name" href="https://tophelpers.com/company/zeta-moving-company/">Zeta Moving Company</a><button type="button" class="rate" popovertarget="rt-zeta" aria-haspopup="dialog">
 <span class="sr">Rating 4.8 out of 5 from 102 reviews on TopHelpers and Google: TopHelpers 4.8 from 53 reviews, Google 4.8 from 49 reviews. Show each rating</span>
@@ -179,6 +204,7 @@
 <button type="button" class="btn btn--line mv__cta" data-th-open data-th-service="moving">See availability and pricing</button>
 </li>
 <li class="mv mv--card">
+<img class="mv__cover" src="assets/img/crew/jfk-moving-team.jpg" alt="" width="1280" height="709" loading="lazy" decoding="async">
 <a class="mv__pic" href="https://tophelpers.com/company/jfk-moving-company/" tabindex="-1" aria-hidden="true"><img src="assets/img/movers/jfk-moving-company-176.webp" alt="JFK Moving Company" width="176" height="176" loading="lazy" decoding="async"></a>
 <div class="mv__id"><a class="mv__name" href="https://tophelpers.com/company/jfk-moving-company/">JFK Moving Company</a><button type="button" class="rate" popovertarget="rt-jfk" aria-haspopup="dialog">
 <span class="sr">Rating 4.8 out of 5 from 661 reviews on TopHelpers and Google: TopHelpers 4.7 from 46 reviews, Google 4.8 from 615 reviews. Show each rating</span>
@@ -191,29 +217,30 @@
 <button type="button" class="btn btn--line mv__cta" data-th-open data-th-service="moving">See availability and pricing</button>
 </li>
 <li class="mv mv--card">
+<img class="mv__cover" src="assets/img/crew/yeti-moving-furniture.jpg" alt="" width="1080" height="1080" loading="lazy" decoding="async">
 <a class="mv__pic" href="https://tophelpers.com/company/yeti-moving-company/" tabindex="-1" aria-hidden="true"><img src="assets/img/movers/yeti-moving-company-176.webp" alt="Yeti Moving Company" width="176" height="176" loading="lazy" decoding="async"></a>
 <div class="mv__id"><a class="mv__name" href="https://tophelpers.com/company/yeti-moving-company/">Yeti Moving Company</a><span class="rate rate--plain"><span class="sr">TopHelpers rating 5.0 out of 5 (2 reviews)</span><span class="rate__v" aria-hidden="true"><b>5.0</b><span class="stars" style="--r:5.0"></span><span class="rate__n">(2)</span></span></span></div>
 <div class="mv__facts"><ul class="facts">
 <li><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg><span class="sr">Founded</span> 2024</li>
 <li><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span>Serves the area: <b>92553</b></span></li>
-<li><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span>Office hours: <b>07:00 - 21:00</b></span></li>
 </ul></div>
 <button type="button" class="btn btn--line mv__cta" data-th-open data-th-service="moving">See availability and pricing</button>
 </li>
 </ul>
 <section aria-label="Orange County movers at a glance"><dl class="glance">
-<div><dt>Cities covered</dt><dd><a href="#cities">50 cities</a> in Orange County</dd></div>
-<div><dt>Price</dt><dd>Exact all-in quote before you book</dd></div>
-<div><dt>Deposit</dt><dd>Small "Due Now" deposit, applied to your bill</dd></div>
-<div><dt>TopHelpers Guarantee</dt><dd><a href="https://tophelpers.com/guarantee/">Up to $1,000 per eligible move, terms apply</a></dd></div>
+<div><dt><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Cities covered</dt><dd><a href="#cities">50 cities</a> in Orange County</dd></div>
+<div><dt><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg>Price</dt><dd>Exact all-in quote before you book</dd></div>
+<div><dt><svg class="i" aria-hidden="true"><use href="#i-wallet"/></svg>Deposit</dt><dd>Small "Due Now" deposit, applied to your bill</dd></div>
+<div><dt><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>TopHelpers Guarantee</dt><dd><a href="https://tophelpers.com/guarantee/">Up to $1,000 per eligible move, terms apply</a></dd></div>
 </dl></section>
 </div>
 </section>
 
 <!-- ===== Prices ===== -->
-<section class="sec sec--cream lazy" id="prices" style="--h:1055px;--m:1761px">
+<section class="sec sec--cream lazy" id="prices" style="--h:778px;--m:1622px">
 <div class="wrap">
-<div class="shead shead--2"><h2>Moving prices in Orange County</h2><p>Typical hourly rates that moving companies on TopHelpers charge across Southern California, updated hourly. The booking shows each company's full price for your move before you pay.</p></div>
+<div class="shead shead--2"><h2>Moving prices in <span>Orange County</span></h2><p>Typical hourly rates that moving companies on TopHelpers charge across Southern California, updated hourly. The booking shows each company's full price for your move before you pay.</p></div>
+<div class="rates-panel">
 <table class="rates" role="table">
 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Crew</th><th scope="col" role="columnheader">Typical rate</th><th scope="col" role="columnheader">Most companies charge</th><th scope="col" role="columnheader">Minimum</th><th scope="col" role="columnheader">Typical total</th></tr></thead>
 <tbody role="rowgroup">
@@ -224,6 +251,7 @@
 <tr role="row"><th scope="row" role="rowheader">3 movers, no truck</th><td role="cell" class="rates__t">$145<span>/hour</span></td><td role="cell" class="rates__r"><span class="bar" aria-hidden="true" style="--a:31.3%;--b:46.9%;--t:34.4%"></span><span><span class="m">Most charge </span>$140–$165/hour</span></td><td role="cell" class="rates__m"><span class="d">3 hours</span><span class="m">3-hour minimum</span></td><td role="cell" class="rates__s"><span class="m">Typical total </span><b>$435–$580</b></td></tr>
 </tbody>
 </table>
+</div>
 <p class="note">Typical total: the typical rate for the minimum hours and for one hour more. The deposit you pay online is part of it, not extra. Drive time between the addresses, the date, heavy items (priced by the floor at each address), a small per-bedroom fee some companies charge and a card fee if you pay the rest by card can change it.</p>
 <div class="heavy">
 <p>Heavy items in Orange County:</p>
@@ -235,9 +263,9 @@
 </section>
 
 <!-- ===== Local movers by city ===== -->
-<section class="sec lazy" id="focus-cities" style="--h:877px;--m:865px">
+<section class="sec lazy" id="focus-cities" style="--h:566px;--m:741px">
 <div class="wrap">
-<div class="shead"><h2>Local movers by city</h2></div>
+<div class="shead"><h2>Local movers <span>by city</span></h2></div>
 <div class="trio">
 <a class="shot" href="https://tophelpers.com/movers/anaheim/"><img src="assets/img/cities/anaheim-movers-480.webp" srcset="assets/img/cities/anaheim-movers-480.webp 480w, assets/img/cities/anaheim-movers-640.webp 640w, assets/img/cities/anaheim-movers-800.webp 800w" sizes="(max-width: 900px) 92vw, 720px" alt="City National Grove of Anaheim and its palm trees lit up at night" width="800" height="467" loading="lazy" decoding="async"><div class="shot__t"><h3>Movers in Anaheim, CA</h3><p>64 companies based within 30 miles</p></div><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
 <a class="shot" href="https://tophelpers.com/movers/irvine/"><img src="assets/img/cities/irvine-movers-480.webp" srcset="assets/img/cities/irvine-movers-480.webp 480w, assets/img/cities/irvine-movers-640.webp 640w, assets/img/cities/irvine-movers-800.webp 800w" sizes="(max-width: 767px) 92vw, (max-width: 900px) 46vw, 515px" alt="Aerial view of office towers and homes in Irvine, California" width="800" height="450" loading="lazy" decoding="async"><div class="shot__t"><h3>Movers in Irvine, CA</h3><p>26 companies based within 30 miles</p></div><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -247,9 +275,9 @@
 </section>
 
 <!-- ===== Services ===== -->
-<section class="sec sec--flush lazy" style="--h:1139px;--m:1046px">
+<section class="sec services lazy" id="services" style="--h:909px;--m:975px">
 <div class="wrap">
-<div class="shead"><h2>How Can We Help?</h2></div>
+<div class="shead"><h2>How Can We <span>Help?</span></h2></div>
 <ul class="load">
 <li style="--s:5"><a href="https://tophelpers.com/labor-only-movers/"><img src="assets/img/crew/labor-only-movers-container-480.webp" srcset="assets/img/crew/labor-only-movers-container-480.webp 480w, assets/img/crew/labor-only-movers-container-720.webp 720w" sizes="(max-width: 767px) 46vw, 510px" alt="Two movers rolling a tall wrapped piece into a container" width="720" height="480" loading="lazy" decoding="async"><span class="label">Labor Only<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
 <li style="--s:3"><a href="https://tophelpers.com/used-item-delivery/"><img src="assets/img/crew/used-item-delivery-patio-table-480.webp" srcset="assets/img/crew/used-item-delivery-patio-table-480.webp 480w, assets/img/crew/used-item-delivery-patio-table-906.webp 906w" sizes="(max-width: 767px) 46vw, 306px" alt="Two movers wrapping a wooden table and benches on a patio" width="906" height="906" loading="lazy" decoding="async"><span class="label">Used Item Delivery<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
@@ -265,24 +293,24 @@
 </section>
 
 <!-- ===== Reviews ===== -->
-<section class="sec sec--cream lazy" id="reviews" aria-labelledby="reviews-h" style="--h:969px;--m:1398px">
+<section class="sec sec--cream lazy" id="reviews" aria-labelledby="reviews-h" style="--h:674px;--m:1264px">
 <div class="wrap">
 <div class="rev">
 <div class="rev__say">
-<h2 id="reviews-h">Recent Customers &amp; Movers reviews</h2>
+<h2 id="reviews-h">Recent Customers &amp; Movers <span>reviews</span></h2>
 <p>Our clients love us because we provide fair services to both customers and moving companies alike. Customers are allowed to rate movers and movers are allowed to rate customers. This makes for a transparent and equitable process for everyone.</p>
-<p class="rev__avg"><b>4.9</b> <span class="stars" style="--r:4.9"></span> from 3,895 reviews on TopHelpers and Google.</p>
+<p class="rev__avg"><b>4.9</b> <span class="stars" style="--r:4.9"></span> from 3,902 reviews on TopHelpers and Google.</p>
 </div>
 <div class="rev__sum">
-<p class="rev__n"><b>3,895</b><span>reviews<small><span class="stars" style="--r:4.9"></span> 4.9 on average</small></span></p>
-<div class="split" aria-hidden="true"><span style="flex-grow:3380"></span><span style="flex-grow:515"></span></div>
-<ul class="split__k"><li><i class="k k--g"></i>Google <b>4.9 · 3,380 reviews</b></li><li><i class="k k--t"></i>TopHelpers <b>4.8 · 515 reviews</b></li></ul>
+<p class="rev__n"><b>3,902</b><span>reviews<small><span class="stars" style="--r:4.9"></span> 4.9 on average</small></span></p>
+<div class="split" aria-hidden="true"><span style="flex-grow:3387"></span><span style="flex-grow:515"></span></div>
+<ul class="split__k"><li><i class="k k--g"></i>Google <b>4.9 · 3,387 reviews</b></li><li><i class="k k--t"></i>TopHelpers <b>4.8 · 515 reviews</b></li></ul>
 </div>
 </div>
 </div>
 <div class="slider" data-slider>
 <ul class="slider__t" tabindex="0" aria-label="Customer reviews">
-<li><figure class="rv"><div class="rv__h"><span role="img" aria-label="5 out of 5 stars"><span class="stars" style="--r:5"></span></span><span class="rv__s"><span class="mark mark--g"><svg class="i" aria-hidden="true"><use href="#i-google"/></svg></span>Google review</span></div><blockquote>“It was a wonderful experience of moving for me and my family . They are awesome!”</blockquote><figcaption><span class="rv__i" aria-hidden="true">DM</span><span><b>Daryoush Moezzi</b>about Best California Movers</span></figcaption></figure></li>
+<li><figure class="rv"><div class="rv__h"><span role="img" aria-label="5 out of 5 stars"><span class="stars" style="--r:5"></span></span><span class="rv__s"><span class="mark mark--g"><svg class="i" aria-hidden="true"><use href="#i-google"/></svg></span>Google review</span></div><blockquote>“Bogdan and his crew were amazing! They were efficient and fast! Highly recommend!”</blockquote><figcaption><span class="rv__i" aria-hidden="true">K</span><span><b>Kimberly</b>about Best California Movers</span></figcaption></figure></li>
 <li><figure class="rv"><div class="rv__h"><span role="img" aria-label="5 out of 5 stars"><span class="stars" style="--r:5"></span></span><span class="rv__s"><span class="mark mark--th"></span>TopHelpers review</span></div><blockquote>“They arrived on time and finished early. Amazing experience.”</blockquote><figcaption><span class="rv__i" aria-hidden="true">SW</span><span><b>Samuel W.</b>about JFK Moving Company</span></figcaption></figure></li>
 <li><figure class="rv"><div class="rv__h"><span role="img" aria-label="5 out of 5 stars"><span class="stars" style="--r:5"></span></span><span class="rv__s"><span class="mark mark--g"><svg class="i" aria-hidden="true"><use href="#i-google"/></svg></span>Google review</span></div><blockquote>“Super nice company, super nice and efficient workers too. Well done, thank you and Happy Holidays! ❤️”</blockquote><figcaption><span class="rv__i" aria-hidden="true">JB</span><span><b>Jennifer Bryan</b>about JFK Moving Company</span></figcaption></figure></li>
 <li><figure class="rv"><div class="rv__h"><span role="img" aria-label="5 out of 5 stars"><span class="stars" style="--r:5"></span></span><span class="rv__s"><span class="mark mark--g"><svg class="i" aria-hidden="true"><use href="#i-google"/></svg></span>Google review</span></div><blockquote>“Bob and his crew did a great job with a very large 500 lb fish tank. They took supreme care in transport and setup. Would highly recommend.”</blockquote><figcaption><span class="rv__i" aria-hidden="true">PU</span><span><b>Pete Underwood</b>about Saving Moving</span></figcaption></figure></li>
@@ -290,23 +318,23 @@
 <li><figure class="rv"><div class="rv__h"><span role="img" aria-label="5 out of 5 stars"><span class="stars" style="--r:5"></span></span><span class="rv__s"><span class="mark mark--g"><svg class="i" aria-hidden="true"><use href="#i-google"/></svg></span>Google review</span></div><blockquote>“Moved from my Marina apartment back into my Venice house. Could not have gone smoother - office and movers were excellent! Highly recommend!!”</blockquote><figcaption><span class="rv__i" aria-hidden="true">G</span><span><b>Gary</b>about Zeta Moving Company</span></figcaption></figure></li>
 <li><figure class="rv"><div class="rv__h"><span role="img" aria-label="5 out of 5 stars"><span class="stars" style="--r:5"></span></span><span class="rv__s"><span class="mark mark--g"><svg class="i" aria-hidden="true"><use href="#i-google"/></svg></span>Google review</span></div><blockquote>“These guys were great! Very efficient and knowledgeable. They made my move so much easier! Thank you!!”</blockquote><figcaption><span class="rv__i" aria-hidden="true">KW</span><span><b>Kaitlyn Welch</b>about Signature Moving</span></figcaption></figure></li>
 <li><figure class="rv"><div class="rv__h"><span role="img" aria-label="5 out of 5 stars"><span class="stars" style="--r:5"></span></span><span class="rv__s"><span class="mark mark--th"></span>TopHelpers review</span></div><blockquote>“From booking to completion, the experience was smooth and professional. Zeta Moving did an excellent job and TopHelpers made everything easy.”</blockquote><figcaption><span class="rv__i" aria-hidden="true">WD</span><span><b>Wendy D.</b>about Zeta Moving LLC</span></figcaption></figure></li>
-<li><figure class="rv"><div class="rv__h"><span role="img" aria-label="5 out of 5 stars"><span class="stars" style="--r:5"></span></span><span class="rv__s"><span class="mark mark--g"><svg class="i" aria-hidden="true"><use href="#i-google"/></svg></span>Google review</span></div><blockquote>“Sam and Andrew were great. Thank you guys for a great experience. Everything was perfect ,”</blockquote><figcaption><span class="rv__i" aria-hidden="true">RH</span><span><b>Robert Hendler</b>about Best California Movers</span></figcaption></figure></li>
+<li><figure class="rv"><div class="rv__h"><span role="img" aria-label="5 out of 5 stars"><span class="stars" style="--r:5"></span></span><span class="rv__s"><span class="mark mark--g"><svg class="i" aria-hidden="true"><use href="#i-google"/></svg></span>Google review</span></div><blockquote>“Manu and Nurullo did a fantastic job with our move. We’d definitely use this company again”</blockquote><figcaption><span class="rv__i" aria-hidden="true">EJ</span><span><b>Eva Joy</b>about Best California Movers</span></figcaption></figure></li>
 <li><figure class="rv"><div class="rv__h"><span role="img" aria-label="5 out of 5 stars"><span class="stars" style="--r:5"></span></span><span class="rv__s"><span class="mark mark--g"><svg class="i" aria-hidden="true"><use href="#i-google"/></svg></span>Google review</span></div><blockquote>“Beni and arullo were very quick with their work and they were able to efficiently carry my heavy items into my new 3 story house!”</blockquote><figcaption><span class="rv__i" aria-hidden="true">MM</span><span><b>Marin Mirasol</b>about JFK Moving Company</span></figcaption></figure></li>
 <li><figure class="rv"><div class="rv__h"><span role="img" aria-label="5 out of 5 stars"><span class="stars" style="--r:5"></span></span><span class="rv__s"><span class="mark mark--th"></span>TopHelpers review</span></div><blockquote>“JFK Moving wrapped everything properly and treated my home with respect.”</blockquote><figcaption><span class="rv__i" aria-hidden="true">EE</span><span><b>Eric E.</b>about JFK Moving Company</span></figcaption></figure></li>
 <li><figure class="rv"><div class="rv__h"><span role="img" aria-label="5 out of 5 stars"><span class="stars" style="--r:5"></span></span><span class="rv__s"><span class="mark mark--g"><svg class="i" aria-hidden="true"><use href="#i-google"/></svg></span>Google review</span></div><blockquote>“Awesome movers they did a great job I would hire them again.”</blockquote><figcaption><span class="rv__i" aria-hidden="true">SE</span><span><b>Susan el-kaseeh</b>about Saving Moving</span></figcaption></figure></li>
 </ul>
 </div>
 <div class="wrap rev__foot">
-<ul class="rev__co"><li><a href="https://tophelpers.com/company/best-california-movers/#reviews"><img src="assets/img/movers/best-california-movers-176.webp" alt="" width="176" height="176" loading="lazy" decoding="async"><span><b>2,244 reviews</b>Best California Movers</span></a></li><li><a href="https://tophelpers.com/company/jfk-moving-company/#reviews"><img src="assets/img/movers/jfk-moving-company-176.webp" alt="" width="176" height="176" loading="lazy" decoding="async"><span><b>791 reviews</b>JFK Moving Company</span></a></li><li><a href="https://tophelpers.com/company/saving-moving-1/#reviews"><img src="assets/img/movers/saving-moving-176.webp" alt="" width="176" height="176" loading="lazy" decoding="async"><span><b>541 reviews</b>Saving Moving</span></a></li></ul>
+<ul class="rev__co"><li><a href="https://tophelpers.com/company/best-california-movers/#reviews"><img src="assets/img/movers/best-california-movers-176.webp" alt="" width="176" height="176" loading="lazy" decoding="async"><span><b>2,249 reviews</b>Best California Movers</span></a></li><li><a href="https://tophelpers.com/company/jfk-moving-company/#reviews"><img src="assets/img/movers/jfk-moving-company-176.webp" alt="" width="176" height="176" loading="lazy" decoding="async"><span><b>791 reviews</b>JFK Moving Company</span></a></li><li><a href="https://tophelpers.com/company/saving-moving-1/#reviews"><img src="assets/img/movers/saving-moving-176.webp" alt="" width="176" height="176" loading="lazy" decoding="async"><span><b>543 reviews</b>Saving Moving</span></a></li></ul>
 <div class="slider__c"><button type="button" class="round" data-prev aria-label="Previous reviews"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button><button type="button" class="round" data-next aria-label="Next reviews"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button><button type="button" class="pause" data-pause><svg class="i" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span>Pause reviews</span></button></div>
 </div>
 </section>
 
 <!-- ===== How it works ===== -->
-<section class="sec lazy" style="--h:865px;--m:1941px">
+<section class="sec lazy" style="--h:525px;--m:1619px">
 <div class="wrap how">
 <div class="how__say">
-<h2>Find &amp; Compare Top-Rated Orange County Movers</h2>
+<h2>Find &amp; Compare Top-Rated <span>Orange County</span> Movers</h2>
 <p>Moving can be a stressful experience, but with TopHelpers, you can <strong>easily find and compare the best Orange County movers</strong> for your needs. Whether you're <a href="https://tophelpers.com/apartment-movers/">settling into a new apartment</a>, <a href="https://tophelpers.com/office-movers/">relocating a small business</a>, or arranging a <a href="https://tophelpers.com/storage-movers/">move to or from storage</a>, our platform helps you find the right team to make the process easier.</p>
 <p><strong>Our website is quick and simple to use</strong>. You can easily locate moving companies in Orange County by price range, reviews, ratings, and more. The companies featured on our website offer on-demand services so that you can get the help you need when it’s most convenient for you.</p>
 </div>
@@ -319,17 +347,17 @@
 </section>
 
 <!-- ===== Choose your mover ===== -->
-<section class="sec sec--flush lazy" style="--h:1708px;--m:3778px">
+<section class="sec sec--flush lazy" style="--h:1504px;--m:3158px">
 <div class="wrap">
-<div class="shead shead--2"><h2>Choose your mover in Orange County</h2><p>Connect with <strong>top-rated moving companies in your town</strong>, ensuring you receive quality service and dependable support every step of the way. Trust TopHelpers for a seamless moving experience.</p></div>
+<div class="shead shead--2"><h2>Choose your mover in <span>Orange County</span></h2><p>Connect with <strong>top-rated moving companies in your town</strong>, ensuring you receive quality service and dependable support every step of the way. Trust TopHelpers for a seamless moving experience.</p></div>
 <div class="pick">
 <div>
 <ul class="rows">
 <li class="mv mv--row">
 <a class="mv__pic" href="https://tophelpers.com/company/saving-moving-1/" tabindex="-1" aria-hidden="true"><img src="assets/img/movers/saving-moving-176.webp" alt="Saving Moving" width="176" height="176" loading="lazy" decoding="async"></a>
 <div class="mv__id"><a class="mv__name" href="https://tophelpers.com/company/saving-moving-1/">Saving Moving</a><button type="button" class="rate" popovertarget="rt-saving" aria-haspopup="dialog">
-<span class="sr">Rating 4.8 out of 5 from 402 reviews on TopHelpers and Google: TopHelpers 4.9 from 25 reviews, Google 4.8 from 377 reviews. Show each rating</span>
-<span class="rate__v" aria-hidden="true"><b>4.8</b><span class="stars" style="--r:4.8"></span><span class="rate__n">(402)</span><span class="marks"><span class="mark mark--th"></span><span class="mark mark--g"><svg class="i" aria-hidden="true"><use href="#i-google"/></svg></span></span><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></span></button></div>
+<span class="sr">Rating 4.8 out of 5 from 404 reviews on TopHelpers and Google: TopHelpers 4.9 from 25 reviews, Google 4.8 from 379 reviews. Show each rating</span>
+<span class="rate__v" aria-hidden="true"><b>4.8</b><span class="stars" style="--r:4.8"></span><span class="rate__n">(404)</span><span class="marks"><span class="mark mark--th"></span><span class="mark mark--g"><svg class="i" aria-hidden="true"><use href="#i-google"/></svg></span></span><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></span></button></div>
 <div class="mv__facts"><ul class="facts">
 <li><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg><span class="sr">Founded</span> 2021</li>
 <li><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span>Serves the area: <b>92503</b></span></li>
@@ -367,7 +395,6 @@
 <div class="mv__facts"><ul class="facts">
 <li><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg><span class="sr">Founded</span> 2024</li>
 <li><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span>Serves the area: <b>92553</b></span></li>
-<li><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span>Office hours: <b>07:00 - 21:00</b></span></li>
 </ul></div>
 <button type="button" class="btn btn--line mv__cta" data-th-open data-th-service="moving">See availability and pricing</button>
 </li>
@@ -448,7 +475,7 @@
 </section>
 
 <!-- ===== Cities ===== -->
-<section class="ocean lazy" id="cities" style="--h:2796px;--m:2159px">
+<section class="ocean lazy" id="cities" style="--h:1840px;--m:1734px">
 <div class="ocean__in">
 <figure class="ocmap">
 <div class="ocmap__v"><div class="ocmap__s">
@@ -457,7 +484,7 @@
 </div></div>
 </figure>
 <div class="ocean__c">
-<h2>Cities we cover in Orange County</h2>
+<h2>Cities we cover in <span>Orange County</span></h2>
 <p class="ocean__p">We provide top-notch moving companies in these cities. You can compare &amp; hire them for your relocation.</p>
 <ul class="cityc">
 <li><a href="https://tophelpers.com/movers/aliso-viejo/" data-city="Aliso Viejo" data-pin="57,66"><img src="assets/img/cities/aliso-viejo-movers-480.webp" srcset="assets/img/cities/aliso-viejo-movers-480.webp 480w, assets/img/cities/aliso-viejo-movers-800.webp 800w" sizes="(max-width: 767px) 62vw, 300px" alt="Aliso Viejo Library clock tower in Aliso Viejo, California" width="800" height="528" loading="lazy" decoding="async"><h3>Aliso Viejo</h3><span>Professional moving services around Aliso Viejo area.</span></a></li>
@@ -500,12 +527,12 @@
 </section>
 
 <!-- ===== Best deals ===== -->
-<section class="deal lazy" style="--h:950px;--m:1267px">
-<div class="deal__pic"><img src="assets/img/crew/movers-wrapped-couch-lawn-480.webp" srcset="assets/img/crew/movers-wrapped-couch-lawn-480.webp 480w, assets/img/crew/movers-wrapped-couch-lawn-960.webp 960w" sizes="(max-width: 1079px) 100vw, 50vw" alt="Movers carrying a wrapped couch across a lawn" width="960" height="960" loading="lazy" decoding="async"></div>
+<section class="deal lazy" style="--h:638px;--m:1125px">
+<div class="deal__pic"><img class="deal__coast" src="assets/img/crew/beach-crew.jpg" width="1440" height="2560" loading="lazy" decoding="async" alt="Two members of the moving crew looking out at the Pacific"><img src="assets/img/crew/movers-wrapped-couch-lawn-480.webp" srcset="assets/img/crew/movers-wrapped-couch-lawn-480.webp 480w, assets/img/crew/movers-wrapped-couch-lawn-960.webp 960w" sizes="(max-width: 1079px) 100vw, 50vw" alt="Movers carrying a wrapped couch across a lawn" width="960" height="960" loading="lazy" decoding="async"></div>
 <div class="deal__say">
-<h2>Get the Best Deals from Top Orange County Movers</h2>
-<p>Hiring professional and reliable movers in Orange County doesn’t have to be stressful. With <a href="https://tophelpers.com/">TopHelpers</a>, you can easily compare rates and services to find the perfect fit for your move. Our user-friendly platform empowers you to make informed decisions with confidence.</p>
-<p>We have options for different moving needs, so you don't have to worry about getting stuck with a bad deal or paying hidden fees.</p>
+<h2>Get the Best Deals from Top <span>Orange County</span> Movers</h2>
+<p>Hiring professional and reliable movers in Orange County doesn’t have to be stressful. With <a href="https://tophelpers.com/">TopHelpers</a>, you can easily compare rates and services to find the perfect fit for your move. Our user-friendly platform empowers you to make informed decisions with confidence</p>
+<p>We have options for different moving needs, so you don't have to worry about getting stuck with a bad deal or paying hidden fees</p>
 <ul class="ticks">
 <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Exact all-in price, no hidden fees</li>
 <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Only a small deposit to book</li>
@@ -517,22 +544,22 @@
 </section>
 
 <!-- ===== Tips ===== -->
-<section class="sec lazy" style="--h:888px;--m:947px">
+<section class="sec lazy" style="--h:497px;--m:779px">
 <div class="wrap">
-<div class="shead"><h2>Moving Tips &amp; Guides</h2><a class="link" href="https://tophelpers.com/blog">See More Blogs <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+<div class="shead"><h2>Moving <span>Tips &amp; Guides</span></h2><a class="link" href="https://tophelpers.com/blog">See More Blogs <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
 <div class="posts">
-<article class="post"><a class="post__pic" href="https://tophelpers.com/top-trends-in-the-moving-industry-for-2026/" tabindex="-1" aria-hidden="true"><img src="assets/img/blog/moving-industry-truck-480.webp" srcset="assets/img/blog/moving-industry-truck-480.webp 480w, assets/img/blog/moving-industry-truck-620.webp 620w" sizes="(max-width: 767px) 92vw, 620px" alt="Signature Moving crew rolling a wrapped piece past their truck" width="620" height="410" loading="lazy" decoding="async"></a><div><time datetime="2026-03-03">March 3, 2026</time><h3><a href="https://tophelpers.com/top-trends-in-the-moving-industry-for-2026/">Top Trends in the Moving Industry for 2026</a></h3><a class="link" href="https://tophelpers.com/top-trends-in-the-moving-industry-for-2026/"><span>Read more<span class="sr"> about Top Trends in the Moving Industry for 2026</span></span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></article>
-<article class="post"><a class="post__pic" href="https://tophelpers.com/moving-with-pets-ensuring-a-safe-and-comfortable-journey/" tabindex="-1" aria-hidden="true"><img src="assets/img/blog/moving-with-pets-480.webp" srcset="assets/img/blog/moving-with-pets-480.webp 480w, assets/img/blog/moving-with-pets-960.webp 960w" sizes="(max-width: 767px) 92vw, 260px" alt="A dog sitting among moving boxes in a bright room" width="960" height="667" loading="lazy" decoding="async"></a><div><time datetime="2026-01-31">January 31, 2026</time><h3><a href="https://tophelpers.com/moving-with-pets-ensuring-a-safe-and-comfortable-journey/">Moving With Pets: Ensuring a Safe and Comfortable Journey</a></h3><a class="link" href="https://tophelpers.com/moving-with-pets-ensuring-a-safe-and-comfortable-journey/"><span>Read more<span class="sr"> about Moving With Pets: Ensuring a Safe and Comfortable Journey</span></span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></article>
-<article class="post"><a class="post__pic" href="https://tophelpers.com/who-will-pick-up-old-furniture-for-free-near-me/" tabindex="-1" aria-hidden="true"><img src="assets/img/blog/old-furniture-pickup-480.webp" srcset="assets/img/blog/old-furniture-pickup-480.webp 480w, assets/img/blog/old-furniture-pickup-960.webp 960w" sizes="(max-width: 767px) 92vw, 260px" alt="Two movers carrying wrapped furniture to a TopHelpers truck" width="960" height="720" loading="lazy" decoding="async"></a><div><time datetime="2025-09-17">September 17, 2025</time><h3><a href="https://tophelpers.com/who-will-pick-up-old-furniture-for-free-near-me/">Who Will Pick Up Old Furniture for Free Near Me?</a></h3><a class="link" href="https://tophelpers.com/who-will-pick-up-old-furniture-for-free-near-me/"><span>Read more<span class="sr"> about Who Will Pick Up Old Furniture for Free Near Me?</span></span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></article>
+<article class="post"><a class="post__pic" href="https://tophelpers.com/top-trends-in-the-moving-industry-for-2026/" tabindex="-1" aria-hidden="true"><img src="assets/img/blog/moving-industry-truck-480.webp" srcset="assets/img/blog/moving-industry-truck-480.webp 480w, assets/img/blog/moving-industry-truck-620.webp 620w" sizes="(max-width: 900px) 92vw, 400px" alt="Signature Moving crew rolling a wrapped piece past their truck" width="620" height="410" loading="lazy" decoding="async"></a><div><time datetime="2026-03-03">March 3, 2026</time><h3><a href="https://tophelpers.com/top-trends-in-the-moving-industry-for-2026/">Top Trends in the Moving Industry for 2026</a></h3><a class="link" href="https://tophelpers.com/top-trends-in-the-moving-industry-for-2026/"><span>Read more<span class="sr"> about Top Trends in the Moving Industry for 2026</span></span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></article>
+<article class="post"><a class="post__pic" href="https://tophelpers.com/moving-with-pets-ensuring-a-safe-and-comfortable-journey/" tabindex="-1" aria-hidden="true"><img src="assets/img/blog/moving-with-pets-480.webp" srcset="assets/img/blog/moving-with-pets-480.webp 480w, assets/img/blog/moving-with-pets-960.webp 960w" sizes="(max-width: 900px) 92vw, 400px" alt="A dog sitting among moving boxes in a bright room" width="960" height="667" loading="lazy" decoding="async"></a><div><time datetime="2026-01-31">January 31, 2026</time><h3><a href="https://tophelpers.com/moving-with-pets-ensuring-a-safe-and-comfortable-journey/">Moving With Pets: Ensuring a Safe and Comfortable Journey</a></h3><a class="link" href="https://tophelpers.com/moving-with-pets-ensuring-a-safe-and-comfortable-journey/"><span>Read more<span class="sr"> about Moving With Pets: Ensuring a Safe and Comfortable Journey</span></span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></article>
+<article class="post"><a class="post__pic" href="https://tophelpers.com/who-will-pick-up-old-furniture-for-free-near-me/" tabindex="-1" aria-hidden="true"><img src="assets/img/blog/old-furniture-pickup-480.webp" srcset="assets/img/blog/old-furniture-pickup-480.webp 480w, assets/img/blog/old-furniture-pickup-960.webp 960w" sizes="(max-width: 900px) 92vw, 400px" alt="Two movers carrying wrapped furniture to a TopHelpers truck" width="960" height="720" loading="lazy" decoding="async"></a><div><time datetime="2025-09-17">September 17, 2025</time><h3><a href="https://tophelpers.com/who-will-pick-up-old-furniture-for-free-near-me/">Who Will Pick Up Old Furniture for Free Near Me?</a></h3><a class="link" href="https://tophelpers.com/who-will-pick-up-old-furniture-for-free-near-me/"><span>Read more<span class="sr"> about Who Will Pick Up Old Furniture for Free Near Me?</span></span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></article>
 </div>
 </div>
 </section>
 
 <!-- ===== FAQ ===== -->
-<section class="sec sec--cream lazy" id="faq" style="--h:611px;--m:947px">
+<section class="sec sec--cream lazy" id="faq" style="--h:398px;--m:861px">
 <div class="wrap faq">
 <div class="faq__say">
-<h2>Frequently Asked Questions</h2>
+<h2>Frequently <span>Asked Questions</span></h2>
 <p class="faq__q">Still have questions?</p>
 <p>Call <a href="tel:+1-888-572-4020">(888) 572-4020</a> or email <a href="mailto:support@tophelpers.com">support@tophelpers.com</a></p>
 <a class="btn btn--line" href="https://tophelpers.com/contact/">Contact us <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -546,9 +573,9 @@
 </section>
 
 <!-- ===== Counties ===== -->
-<section class="sec lazy" style="--h:489px;--m:594px">
+<section class="sec lazy" style="--h:226px;--m:463px">
 <div class="wrap">
-<div class="shead"><h2>Movers across Southern California</h2></div>
+<div class="shead"><h2>Movers across Southern <span>California</span></h2></div>
 <ul class="socal">
 <li><a href="https://tophelpers.com/los-angeles-movers/"><span class="socal__n"><b>144</b> cities</span><span class="socal__t">Los Angeles County Movers</span></a></li>
 <li><a href="https://tophelpers.com/orange-movers/" aria-current="page"><span class="socal__n"><b>50</b> cities</span><span class="socal__t">Orange County Movers</span></a></li>
@@ -560,14 +587,15 @@
 </section>
 
 <!-- ===== Closing call ===== -->
-<section class="last lazy" style="--h:806px;--m:620px">
+<section class="last lazy" style="--h:562px;--m:500px">
 <picture class="last__bg"><source type="image/avif" srcset="assets/img/hero/newport-beach-homes-sunset-960.avif 960w, assets/img/hero/newport-beach-homes-sunset-1440.avif 1440w, assets/img/hero/newport-beach-homes-sunset-1920.avif 1920w, assets/img/hero/newport-beach-homes-sunset-2560.avif 2560w" sizes="100vw"><img src="assets/img/hero/newport-beach-homes-sunset-960.webp" srcset="assets/img/hero/newport-beach-homes-sunset-960.webp 960w, assets/img/hero/newport-beach-homes-sunset-1440.webp 1440w, assets/img/hero/newport-beach-homes-sunset-1920.webp 1920w, assets/img/hero/newport-beach-homes-sunset-2560.webp 2560w" sizes="100vw" alt="Sunset over the oceanfront homes and palm trees of Newport Beach, Orange County" width="2560" height="1302" loading="lazy" decoding="async"></picture>
 <div class="wrap last__in">
-<h2>Moving in Orange County?</h2>
+<h2>Moving in <span>Orange County?</span></h2>
 <p>Get exact prices from local movers on TopHelpers in about a minute. Book online and pay the rest after the job.</p>
 <div class="last__b"><button type="button" class="btn btn--white btn--l" data-th-open>Get Pricing</button><a class="btn btn--ghost btn--l" href="tel:+1-888-572-4020"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>(888) 572-4020</a></div>
 </div>
 </section>
+<a class="back-top" href="#main" aria-label="Back to top"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
 </main>
 
 <!-- ===== Footer ===== -->
@@ -607,16 +635,16 @@
 <!-- ===== Ratings by source ===== -->
 <div class="pop" id="rt-all" popover role="dialog" aria-label="Ratings by source">
 <button type="button" class="pop__x" popovertarget="rt-all" popovertargetaction="hide" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
-<p class="pop__t">4.9 out of 5 from 3,895 reviews</p>
-<p class="pop__s">The average of every review of the movers on TopHelpers: 515 on TopHelpers, 3,380 on Google.</p>
-<ul><li><span class="pop__src"><span class="mark mark--th"></span>TopHelpers</span><span class="pop__r"><span class="sr">TopHelpers rating </span><b>4.8</b><span class="sr"> out of 5</span><span class="stars" style="--r:4.8"></span><span>(515<span class="sr"> reviews</span>)</span></span></li><li><span class="pop__src"><span class="mark mark--g"><svg class="i" aria-hidden="true"><use href="#i-google"/></svg></span>Google</span><span class="pop__r"><span class="sr">Google rating </span><b>4.9</b><span class="sr"> out of 5</span><span class="stars" style="--r:4.9"></span><span>(3,380<span class="sr"> reviews</span>)</span></span></li></ul>
+<p class="pop__t">4.9 out of 5 from 3,902 reviews</p>
+<p class="pop__s">The average of every review of the movers on TopHelpers: 515 on TopHelpers, 3,387 on Google.</p>
+<ul><li><span class="pop__src"><span class="mark mark--th"></span>TopHelpers</span><span class="pop__r"><span class="sr">TopHelpers rating </span><b>4.8</b><span class="sr"> out of 5</span><span class="stars" style="--r:4.8"></span><span>(515<span class="sr"> reviews</span>)</span></span></li><li><span class="pop__src"><span class="mark mark--g"><svg class="i" aria-hidden="true"><use href="#i-google"/></svg></span>Google</span><span class="pop__r"><span class="sr">Google rating </span><b>4.9</b><span class="sr"> out of 5</span><span class="stars" style="--r:4.9"></span><span>(3,387<span class="sr"> reviews</span>)</span></span></li></ul>
 <a class="link" href="https://tophelpers.com/moving-companies/">See the moving companies <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
 </div>
 <div class="pop" id="rt-saving" popover role="dialog" aria-label="Ratings by source">
 <button type="button" class="pop__x" popovertarget="rt-saving" popovertargetaction="hide" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
-<p class="pop__t">4.8 out of 5 from 402 reviews</p>
-<p class="pop__s">The average of every review: 25 on TopHelpers, 377 on Google.</p>
-<ul><li><span class="pop__src"><span class="mark mark--th"></span>TopHelpers</span><span class="pop__r"><span class="sr">TopHelpers rating </span><b>4.9</b><span class="sr"> out of 5</span><span class="stars" style="--r:4.9"></span><span>(25<span class="sr"> reviews</span>)</span></span></li><li><span class="pop__src"><span class="mark mark--g"><svg class="i" aria-hidden="true"><use href="#i-google"/></svg></span>Google</span><span class="pop__r"><span class="sr">Google rating </span><b>4.8</b><span class="sr"> out of 5</span><span class="stars" style="--r:4.8"></span><span>(377<span class="sr"> reviews</span>)</span></span></li></ul>
+<p class="pop__t">4.8 out of 5 from 404 reviews</p>
+<p class="pop__s">The average of every review: 25 on TopHelpers, 379 on Google.</p>
+<ul><li><span class="pop__src"><span class="mark mark--th"></span>TopHelpers</span><span class="pop__r"><span class="sr">TopHelpers rating </span><b>4.9</b><span class="sr"> out of 5</span><span class="stars" style="--r:4.9"></span><span>(25<span class="sr"> reviews</span>)</span></span></li><li><span class="pop__src"><span class="mark mark--g"><svg class="i" aria-hidden="true"><use href="#i-google"/></svg></span>Google</span><span class="pop__r"><span class="sr">Google rating </span><b>4.8</b><span class="sr"> out of 5</span><span class="stars" style="--r:4.8"></span><span>(379<span class="sr"> reviews</span>)</span></span></li></ul>
 <a class="link" href="https://tophelpers.com/company/saving-moving-1/#reviews">Read the reviews <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
 </div>
 <div class="pop" id="rt-zeta" popover role="dialog" aria-label="Ratings by source">
