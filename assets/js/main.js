@@ -8,6 +8,13 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const desktop = matchMedia('(min-width: 1080px)');
 
+  /* ---------- Links to other pages ----------
+     This page is not connected to the real site: a link to another page has the address "#".
+     A click on it, with any mouse button, does nothing. */
+  const stay = e => { if (e.target.closest('a[href="#"]')) e.preventDefault(); };
+  document.addEventListener('click', stay);
+  document.addEventListener('auxclick', stay);
+
   /* ---------- Header and menus ---------- */
   const hdr = $('.hdr'), menu = $('#menu'), burger = $('.hdr__burger'), navBtns = $$('.nav__b');
   const onScroll = () => {
@@ -21,7 +28,7 @@
   const layAll = () => root.classList.add('is-laid');
   if (location.hash) layAll();
   addEventListener('hashchange', layAll);
-  document.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) layAll(); }, true);
+  document.addEventListener('click', e => { if (e.target.closest('a[href^="#"]:not([href="#"])')) layAll(); }, true);
 
   const setPanel = (btn, open) => btn.setAttribute('aria-expanded', open);
   const closePanels = except => navBtns.forEach(b => b !== except && setPanel(b, false));
@@ -124,8 +131,8 @@
     if (menu.classList.contains('is-open')) { setMenu(false); burger.focus(); }
     closePanels();
     if ($('#th-modal-overlay')) return;
-    // A button that already names its service skips the picker, as on the live site.
-    if (btn.dataset.thService) { location.href = `https://booking.tophelpers.com/next/${btn.dataset.thService.replace('_', '-')}/?quick=1`; return; }
+    // A button that already names its service needs no picker, and there is no booking page to open from here.
+    if (btn.dataset.thService) return;
     book.showModal();
   });
   book.addEventListener('click', e => {
@@ -178,18 +185,17 @@
   const pinBox = $('[data-pins]'), dir = $('[data-dir]');
   const cityMap = () => {
     const links = $$('.ocean [data-pin]'), popular = new Set($$('.pop6 [data-city]').map(a => a.dataset.city));
-    const pins = new Map(), cities = new Map();
+    const pins = new Map();
     const notes = new Map($$('.cityc a').map(a => [a.dataset.city, $('span', a).textContent]));
     // Label side for the named cities, chosen so that no label covers another pin; the second value is for a small map.
     const side = { Fullerton: ['top'], Anaheim: ['left'], 'Garden Grove': ['left', 'none'], 'Santa Ana': ['left', 'bottom'], 'Huntington Beach': ['right', 'none'] };
     links.forEach(a => {
       const name = a.dataset.city;
-      if (!cities.has(name)) cities.set(name, a.href);
       if (pins.has(name)) return;
       const [x, y] = a.dataset.pin.split(','), pin = document.createElement('a'), tag = document.createElement('span');
       pin.className = 'pin' + (popular.has(name) ? ' pin--big' : '') + ` pin--${side[name] ? side[name][0] : x > 72 ? 'left' : 'right'}`;
       if (side[name] && side[name][1]) pin.dataset.small = side[name][1];
-      pin.href = a.href; pin.tabIndex = -1; pin.style.cssText = `left:${x}%;top:${y}%`;
+      pin.href = '#'; pin.tabIndex = -1; pin.style.cssText = `left:${x}%;top:${y}%`;
       tag.textContent = name; pin.append(tag); pinBox.append(pin); pins.set(name, pin);
     });
     const light = names => {
@@ -228,7 +234,7 @@
 
     input.addEventListener('input', () => {
       const q = input.value.trim().toLowerCase();
-      found = q ? [...cities.keys()].filter(n => n.toLowerCase().split(' ').some((w, k, all) => all.slice(k).join(' ').startsWith(q))) : [];
+      found = q ? [...pins.keys()].filter(n => n.toLowerCase().split(' ').some((w, k, all) => all.slice(k).join(' ').startsWith(q))) : [];
       dir.classList.toggle('is-find', !!q);
       groups.forEach(g => {
         let any = false;
@@ -239,7 +245,7 @@
       ul.replaceChildren(...more.map(name => {
         const li = document.createElement('li');
         const a = document.createElement('a');
-        a.href = cities.get(name);
+        a.href = '#';
         a.dataset.city = name;
         const title = document.createElement('b');
         title.textContent = name;
@@ -254,18 +260,13 @@
       none.hidden = !q || found.length > 0;
       light(found);
     });
-    input.addEventListener('keydown', e => { if (e.key === 'Enter' && found.length) location.href = cities.get(found[0]); });
     $$('.abc a').forEach(a => a.addEventListener('click', () => { if (input.value) { input.value = ''; input.dispatchEvent(new Event('input')); } showAll(); }));
   };
   // Initialize the directory before the browser follows a city-letter deep link.
   if (pinBox && dir) cityMap();
 
   /* ---------- Newsletter ----------
-     The page has no newsletter endpoint, so the request goes out as an e-mail to support. */
+     The page has no newsletter endpoint, so the form is not sent anywhere. */
   const news = $('[data-news]');
-  if (news) news.addEventListener('submit', e => {
-    e.preventDefault();
-    const mail = $('input', news).value.trim();
-    location.href = 'mailto:support@tophelpers.com?subject=' + encodeURIComponent('Subscribe to our newsletter') + '&body=' + encodeURIComponent('Please subscribe this address: ' + mail);
-  });
+  if (news) news.addEventListener('submit', e => e.preventDefault());
 })();
