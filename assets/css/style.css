@@ -501,7 +501,6 @@ input::placeholder { color: #637289; opacity: 1; }
 .rev { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px clamp(40px, 5vw, 84px); align-items: center; }
 .rev__say h2 { max-width: 13em; }
 .rev__say p { margin-top: 16px; }
-.rev__avg b { color: var(--navy); }
 .rev__sum {
   border-radius: 24px;
   padding: clamp(24px, 2.6vw, 40px);
@@ -552,8 +551,8 @@ input::placeholder { color: #637289; opacity: 1; }
 .how__say { position: sticky; top: calc(var(--hdr) + 44px); align-self: start; }
 .how__say p { margin-top: 20px; }
 .how__say strong { color: var(--navy); }
-.how__say a, .deal__say p a, .faq__say p a { color: var(--plum); font-weight: 580; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
-.how__say a:hover, .deal__say p a:hover, .faq__say p a:hover { color: var(--plum-d); }
+.how__say a, .rev__say a, .deal__say p a, .faq__say p a, .faq__l p a { color: var(--plum); font-weight: 580; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.how__say a:hover, .rev__say a:hover, .deal__say p a:hover, .faq__say p a:hover, .faq__l p a:hover { color: var(--plum-d); }
 .steps li { position: relative; display: grid; grid-template-columns: 42px minmax(0, 1fr) 175px; gap: 12px 20px; align-items: start; padding-bottom: 38px; }
 .steps li:not(:last-child)::before { content: ""; position: absolute; top: 45px; bottom: 4px; left: 20px; border-left: 2px dashed #dbc5df; }
 .steps li:last-child { padding-bottom: 0; }

@@ -179,6 +179,7 @@
   const cityMap = () => {
     const links = $$('.ocean [data-pin]'), popular = new Set($$('.pop6 [data-city]').map(a => a.dataset.city));
     const pins = new Map(), cities = new Map();
+    const notes = new Map($$('.cityc a').map(a => [a.dataset.city, $('span', a).textContent]));
     // Label side for the named cities, chosen so that no label covers another pin; the second value is for a small map.
     const side = { Fullerton: ['top'], Anaheim: ['left'], 'Garden Grove': ['left', 'none'], 'Santa Ana': ['left', 'bottom'], 'Huntington Beach': ['right', 'none'] };
     links.forEach(a => {
@@ -243,7 +244,7 @@
         const title = document.createElement('b');
         title.textContent = name;
         const description = document.createElement('span');
-        description.textContent = `Professional moving services around ${name} area.`;
+        description.textContent = notes.get(name);
         a.append(title, description);
         highlightOnFocus(a);
         li.append(a);
