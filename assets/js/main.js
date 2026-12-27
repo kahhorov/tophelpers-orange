@@ -188,7 +188,7 @@
     const pins = new Map();
     const notes = new Map($$('.cityc a').map(a => [a.dataset.city, $('span', a).textContent]));
     // Label side for the named cities, chosen so that no label covers another pin; the second value is for a small map.
-    const side = { Fullerton: ['top'], Anaheim: ['left'], 'Garden Grove': ['left', 'none'], 'Santa Ana': ['left', 'bottom'], 'Huntington Beach': ['right', 'none'] };
+    const side = { Fullerton: ['top'], Anaheim: ['left', 'bottom'], 'Garden Grove': ['left', 'none'], 'Santa Ana': ['left', 'bottom'], 'Huntington Beach': ['right', 'none'] };
     links.forEach(a => {
       const name = a.dataset.city;
       if (pins.has(name)) return;
@@ -198,7 +198,10 @@
       pin.href = '#'; pin.tabIndex = -1; pin.style.cssText = `left:${x}%;top:${y}%`;
       tag.textContent = name; pin.append(tag); pinBox.append(pin); pins.set(name, pin);
     });
+    let lit = '';
     const light = names => {
+      if (lit === names.join()) return;
+      lit = names.join();
       pinBox.classList.toggle('is-busy', names.length > 0);
       pinBox.classList.toggle('is-multiple', names.length > 1);
       pins.forEach((p, n) => p.classList.toggle('is-on', names.includes(n)));
@@ -206,9 +209,10 @@
     const input = $('#city-q'), none = $('[data-none]'), all = $('[data-all]'), groups = $$('.dir__g', dir);
     let found = [];
     const highlightOnFocus = a => {
-      a.addEventListener('pointerenter', () => light([a.dataset.city]));
+      a.addEventListener('pointermove', e => { if (e.movementX || e.movementY) light([a.dataset.city]); });
       a.addEventListener('focus', () => light([a.dataset.city]));
-      a.addEventListener('pointerleave', () => light(found));
+      // The chosen city stays lit when the pointer goes away.
+      a.addEventListener('pointerleave', () => light(!found.length && pins.has(document.activeElement.dataset.city) ? [document.activeElement.dataset.city] : found));
       a.addEventListener('blur', () => light(found));
     };
     links.forEach(highlightOnFocus);
@@ -260,8 +264,60 @@
       none.hidden = !q || found.length > 0;
       light(found);
     });
-    $$('.abc a').forEach(a => a.addEventListener('click', () => { if (input.value) { input.value = ''; input.dispatchEvent(new Event('input')); } showAll(); }));
+
+    // On a wide screen the list scrolls inside its card, so a letter moves the list and not the page.
+    const letters = $$('.abc a'), glide = calm.matches ? 'auto' : 'smooth';
+    const mark = id => letters.forEach(a => desktop.matches && a.hash === '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    let chosen = null;
+    letters.forEach(a => a.addEventListener('click', e => {
+      if (input.value) { input.value = ''; input.dispatchEvent(new Event('input')); }
+      showAll();
+      if (!desktop.matches) return;
+      e.preventDefault();
+      chosen = a.hash.slice(1);
+      mark(chosen);
+      const group = document.getElementById(chosen);
+      dir.scrollTo({ top: group.offsetTop, behavior: glide });
+      if (!e.detail) $('a', group).focus({ preventScroll: true }); // opened with the keyboard: go on from there
+    }));
+    mark(groups[0].id);
+    ['wheel', 'pointerdown', 'keydown'].forEach(type => dir.addEventListener(type, () => { chosen = null; }, { passive: true }));
+    input.addEventListener('input', () => { chosen = null; dir.scrollTo({ top: 0, behavior: 'instant' }); mark(input.value ? '' : groups[0].id); });
+    dir.addEventListener('scroll', () => {
+      if (chosen || input.value || !desktop.matches) return;
+      const end = dir.scrollTop + dir.clientHeight > dir.scrollHeight - 4;
+      mark((end ? groups : groups.filter(g => g.offsetTop <= dir.scrollTop + 30)).at(-1)?.id);
+    }, { passive: true });
+
+    // A pin on the map points to its line in the list, or to its photo.
+    pins.forEach((pin, name) => pin.addEventListener('click', () => {
+      if (!desktop.matches) return;
+      if (input.value) { input.value = ''; input.dispatchEvent(new Event('input')); }
+      const row = $(`.dir__g[id] [data-city="${name}"]`, dir), photo = $(`.cityc [data-city="${name}"]`);
+      chosen = null;
+      if (row) dir.scrollTo({ top: row.offsetTop - 120, behavior: glide });
+      else photo.scrollIntoView({ block: 'nearest', behavior: glide });
+      (row || photo).focus({ preventScroll: true });
+    }));
   };
+  // County map: its picture is fetched when the section comes near. Until then the counties are plain blue.
+  const relief = $$('.soca image');
+  if (relief.length) new IntersectionObserver((seen, watch) => {
+    if (!seen.some(e => e.isIntersecting)) return;
+    watch.disconnect();
+    relief.forEach(i => i.setAttribute('href', i.dataset.src));
+  }, { rootMargin: '1200px 0px' }).observe(relief[0].closest('section'));
+
+  // City photos: the one pointed at, tapped or reached with the keyboard opens.
+  // A resting pointer opens nothing while the page scrolls under it.
+  const slices = $$('.cityc li');
+  slices.forEach(li => {
+    const open = () => slices.forEach(s => s.classList.toggle('is-open', s === li));
+    li.addEventListener('focusin', open);
+    li.addEventListener('pointerdown', open);
+    li.addEventListener('pointermove', e => { if (e.movementX || e.movementY) open(); });
+  });
+
   // Initialize the directory before the browser follows a city-letter deep link.
   if (pinBox && dir) cityMap();
 
