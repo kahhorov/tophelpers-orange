@@ -145,17 +145,36 @@
     if (e.key === 'Enter') { e.preventDefault(); input.closest('div').querySelector('[data-th-open]').click(); }
   }));
 
-  /* ---------- Rating popovers: open next to the button that was pressed ---------- */
+  /* ---------- Small windows (ratings, locations): open next to the button that was pressed ---------- */
+  const popovers = 'popover' in HTMLElement.prototype; // not in Safari 16 and older: there a class opens the same windows
+  const openPop = () => $(popovers ? '.pop:popover-open' : '.pop.is-open');
+  const hidePop = p => popovers ? p.hidePopover() : p.classList.remove('is-open');
   document.addEventListener('click', e => {
-    const btn = e.target.closest('button.rate');
+    const btn = e.target.closest('button.rate, button.more');
     const pop = btn && document.getElementById(btn.getAttribute('popovertarget'));
     if (!pop) return;
-    const b = btn.getBoundingClientRect(), w = 330, h = 262;
-    const y = b.bottom + 8 + h > innerHeight && b.top - h > 8 ? b.top - h - 4 : b.bottom + 8;
-    pop.style.setProperty('--x', Math.max(12, Math.min(b.left, innerWidth - w - 12)) + 'px');
-    pop.style.setProperty('--y', y + 'px');
+    pop.style.display = 'block'; // only to measure it, before the browser opens it
+    const w = pop.offsetWidth, h = pop.offsetHeight, b = btn.getBoundingClientRect();
+    pop.style.display = '';
+    const above = b.bottom + 8 + h > innerHeight && b.top - h > 8;
+    pop.style.setProperty('--x', Math.max(12, Math.min(b.left, root.clientWidth - w - 12)) + 'px');
+    pop.style.setProperty('--y', above ? 'auto' : b.bottom + 8 + 'px');
+    pop.style.setProperty('--b', above ? innerHeight - b.top + 6 + 'px' : 'auto');
   }, true);
-  if ('popover' in HTMLElement.prototype) addEventListener('scroll', () => { const p = desktop.matches && $('.pop:popover-open'); if (p) p.hidePopover(); }, { passive: true });
+  // On phones the window is a sheet at the bottom of the screen; elsewhere it must not float away from its button
+  const sheet = matchMedia('(max-width: 767px)');
+  addEventListener('scroll', () => { const p = !sheet.matches && openPop(); if (p) hidePop(p); }, { passive: true });
+  if (!popovers) {
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('[popovertarget]');
+      if (!btn) return;
+      const p = openPop(), next = document.getElementById(btn.getAttribute('popovertarget'));
+      if (p) hidePop(p);
+      if (next !== p) next.classList.add('is-open');
+    });
+    document.addEventListener('pointerdown', e => { const p = openPop(); if (p && !p.contains(e.target) && !e.target.closest('[popovertarget]')) hidePop(p); });
+    document.addEventListener('keydown', e => { const p = e.key === 'Escape' && openPop(); if (p) hidePop(p); });
+  }
 
   /* ---------- Reviews ---------- */
   const slider = $('[data-slider]');
