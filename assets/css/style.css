@@ -460,24 +460,29 @@ input::placeholder { color: #637289; opacity: 1; }
 
 /* ---------- Local movers by city ---------- */
 .towns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.5vw, 20px); }
-.town { position: relative; display: flex; flex-direction: column; padding: 10px 10px 22px; border-radius: 28px; background: var(--cream); box-shadow: inset 0 0 0 1px var(--line); color: var(--soft); text-decoration: none; transition: box-shadow .25s; }
-.town:hover { box-shadow: inset 0 0 0 1.5px var(--plum); }
-.town__p { display: block; overflow: hidden; aspect-ratio: 1.62; border-radius: 18px; background: var(--tint); }
-.town__p img { width: 100%; height: 100%; object-fit: cover; transition: scale .85s var(--ease); }
-/* The ring around the arrow has the colour of the card, so the button looks cut into the photo. */
-.town > .i { position: relative; align-self: flex-end; width: 64px; height: 64px; margin: -32px 14px 0 0; padding: 12px; border: 7px solid var(--cream); border-radius: 50%; background: var(--plum); color: #fff; rotate: -35deg; transition: rotate .3s var(--ease); }
-.town:hover > .i { rotate: 0deg; }
-.town h3 { margin: -13px 16px 0; font-size: clamp(18px, 2.15vw, 27px); line-height: 1.15; letter-spacing: -.028em; }
-.town h3 span { display: block; margin-bottom: 3px; color: var(--soft); font-size: 15px; font-weight: 560; letter-spacing: -.01em; }
-.town p { display: flex; align-items: center; gap: 12px; margin: 17px 16px 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.35; }
+.town { position: relative; z-index: 0; display: flex; flex-direction: column; min-height: 248px; padding: 28px 30px 32px; overflow: hidden; border-radius: 30px; background: linear-gradient(155deg, #f5f8ff, #e0eafc); color: var(--soft); text-decoration: none; }
+/* The navy fill of the hover state: a gradient cannot be animated, its opacity can. */
+.town::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(155deg, var(--navy-2), var(--navy)); opacity: 0; transition: opacity .3s; }
+.town h3 { padding-right: 60px; font-size: clamp(18px, 2vw, 29px); line-height: 1.14; letter-spacing: -.03em; }
+.town h3 span { display: block; margin-bottom: 3px; color: var(--soft); font-size: 16px; font-weight: 560; letter-spacing: -.01em; }
+.town p { display: flex; align-items: flex-end; gap: 14px; margin-top: auto; font-size: 16px; line-height: 1.35; }
 .town p span { max-width: 16ch; }
-.town b { color: var(--plum); font-size: 42px; font-weight: 660; line-height: 1; letter-spacing: -.05em; }
+.town b { margin-left: -2px; color: var(--plum); font-size: 78px; font-weight: 660; line-height: .8; letter-spacing: -.055em; font-variant-numeric: lining-nums; }
+.town .i { position: absolute; right: 24px; top: 26px; width: 48px; height: 48px; padding: 12px; border-radius: 50%; background: #fff; color: var(--plum); rotate: -35deg; }
+.town h3, .town p, .town span, .town b { transition: color .3s; }
+.town .i { transition: rotate .3s var(--ease); }
+@media (hover: hover) {
+  .town:hover::before { opacity: 1; }
+  .town:hover h3, .town:hover b { color: #fff; }
+  .town:hover p, .town:hover h3 span { color: #cfdef4; }
+  .town:hover .i { rotate: 0deg; }
+}
 
 /* ---------- Service gallery ---------- */
 .services { padding-top: 0; }
 .load a { position: relative; display: block; overflow: hidden; border-radius: var(--r3); background: var(--tint); }
 .load img { width: 100%; height: 100%; object-fit: cover; transition: scale .85s var(--ease); }
-.load a:hover img, .town:hover img, .post__pic:hover img { scale: 1.055; }
+.load a:hover img, .post__pic:hover img { scale: 1.055; }
 .load a::after {
   content: "";
   position: absolute;
@@ -662,6 +667,9 @@ input::placeholder { color: #637289; opacity: 1; }
 .dir.is-find .dir__l { display: none; }
 
 @media (min-width: 1080px) and (max-width: 1279px) {
+  .town { padding-inline: 25px; }
+  .town h3 { padding-right: 48px; }
+  .town .i { right: 18px; top: 24px; width: 44px; height: 44px; padding: 11px; }
   .ocean__more { grid-template-columns: minmax(0, 46vw) minmax(0, 1fr); }
   .ocmap__s { width: 122%; }
 }
@@ -1061,7 +1069,11 @@ body:has(.book[open]) { overflow: hidden; }
   .rates tbody th, .rates td { padding-right: 18px; }
   .rates__t { font-size: 28px; }
   .load .label { padding: 16px; font-size: 19px; }
-  .load .label .i { display: none; }
+  .load .label .i, .town .i { display: none; }
+  .town { min-height: 208px; padding: 22px 22px 25px; border-radius: 25px; }
+  .town h3 { padding-right: 0; }
+  .town b { font-size: 62px; }
+  .town p { gap: 11px; font-size: 14.5px; }
   .rev__n { flex-wrap: wrap; gap: 14px; }
   .steps li { grid-template-columns: 44px minmax(0, 1fr); }
   .steps img { grid-column: 2; max-width: 300px; aspect-ratio: 16 / 9; }
@@ -1074,12 +1086,9 @@ body:has(.book[open]) { overflow: hidden; }
 }
 
 @media (max-width: 900px) {
-  .town { padding-bottom: 18px; border-radius: 24px; }
-  .town__p { border-radius: 15px; }
-  .town > .i { width: 54px; height: 54px; margin: -27px 8px 0 0; padding: 10px; border-width: 6px; }
-  .town h3 { margin: -10px 8px 0; }
-  .town p { gap: 10px; margin: 13px 8px 0; padding-top: 13px; font-size: 14px; }
-  .town b { font-size: 36px; }
+  .town { padding-inline: 20px; }
+  .town p { gap: 9px; font-size: 14px; }
+  .town b { font-size: 50px; }
   .shead--2, .rev, .how { grid-template-columns: minmax(0, 1fr); }
   .shead--2 h2 { max-width: 16ch; }
   .how__say { position: static; }
@@ -1135,15 +1144,13 @@ body:has(.book[open]) { overflow: hidden; }
   .heavy { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .heavy a { grid-template-columns: 124px minmax(0, 1fr); }
 
-  /* City cards on phones: photo on the left, a plain arrow in the corner */
   .towns { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .town { display: grid; grid-template-columns: clamp(80px, calc(40vw - 44px), 180px) minmax(0, 1fr); align-content: center; column-gap: 15px; padding: 9px 14px 9px 9px; }
-  .town__p { grid-row: 1 / 3; height: 100%; min-height: 138px; aspect-ratio: auto; }
-  .town > .i { position: absolute; right: 14px; top: 24px; width: 22px; height: 22px; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: var(--plum); }
-  .town h3 { align-self: end; margin: 6px 0 0; font-size: clamp(15.2px, 4.8vw, 23px); }
-  .town h3 span { font-size: 14.5px; }
-  .town p { align-self: start; margin: 11px 0 6px; padding-top: 11px; }
-  .town b { font-size: 34px; }
+  .town { min-height: 0; padding: 20px 20px 24px; }
+  .town h3 { padding-right: 46px; font-size: clamp(18px, 5.8vw, 28px); }
+  .town h3 span { font-size: 15px; }
+  .town p { gap: 14px; margin-top: 22px; font-size: 15px; }
+  .town b { font-size: 60px; }
+  .town .i { display: block; right: 16px; top: 18px; width: 44px; height: 44px; padding: 11px; }
 
   .load { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(145px, 45vw, 240px); gap: 10px; }
   .load li { grid-column: auto; }
@@ -1208,8 +1215,6 @@ body:has(.book[open]) { overflow: hidden; }
   .menu__foot { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 359px) {
-  .town p { gap: 8px; font-size: 13.4px; }
-  .town b { font-size: 31px; }
   .pop--loc { padding-inline: 16px; }
   .pop--loc a { gap: 8px; }
   .pop--loc a > span { font-size: 13.5px; }
