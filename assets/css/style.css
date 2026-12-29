@@ -458,34 +458,39 @@ input::placeholder { color: #637289; opacity: 1; }
 .heavy img { width: 100%; height: 100%; max-height: 108px; object-fit: cover; }
 .heavy b { display: block; color: var(--navy); font-size: 18px; letter-spacing: -.02em; }
 
-/* ---------- Photo tiles: local movers by city, services ---------- */
-.shot, .load a { position: relative; display: block; overflow: hidden; border-radius: var(--r3); background: var(--tint); }
-.shot img, .load img { width: 100%; height: 100%; object-fit: cover; transition: scale .85s var(--ease); }
-.shot:hover img, .load a:hover img, .post__pic:hover img { scale: 1.055; }
-.trio { display: grid; grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr); grid-template-rows: repeat(2, clamp(205px, 16vw, 240px)); gap: 18px; }
-.shot:first-child { grid-row: span 2; }
-.shot:last-child img { object-position: 50% 25%; }
-.shot::after, .load a::after {
+/* ---------- Local movers by city ---------- */
+.towns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.5vw, 20px); }
+.town { position: relative; display: flex; flex-direction: column; padding: 10px 10px 22px; border-radius: 28px; background: var(--cream); box-shadow: inset 0 0 0 1px var(--line); color: var(--soft); text-decoration: none; transition: box-shadow .25s; }
+.town:hover { box-shadow: inset 0 0 0 1.5px var(--plum); }
+.town__p { display: block; overflow: hidden; aspect-ratio: 1.62; border-radius: 18px; background: var(--tint); }
+.town__p img { width: 100%; height: 100%; object-fit: cover; transition: scale .85s var(--ease); }
+/* The ring around the arrow has the colour of the card, so the button looks cut into the photo. */
+.town > .i { position: relative; align-self: flex-end; width: 64px; height: 64px; margin: -32px 14px 0 0; padding: 12px; border: 7px solid var(--cream); border-radius: 50%; background: var(--plum); color: #fff; rotate: -35deg; transition: rotate .3s var(--ease); }
+.town:hover > .i { rotate: 0deg; }
+.town h3 { margin: -13px 16px 0; font-size: clamp(18px, 2.15vw, 27px); line-height: 1.15; letter-spacing: -.028em; }
+.town h3 span { display: block; margin-bottom: 3px; color: var(--soft); font-size: 15px; font-weight: 560; letter-spacing: -.01em; }
+.town p { display: flex; align-items: center; gap: 12px; margin: 17px 16px 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.35; }
+.town p span { max-width: 16ch; }
+.town b { color: var(--plum); font-size: 42px; font-weight: 660; line-height: 1; letter-spacing: -.05em; }
+
+/* ---------- Service gallery ---------- */
+.services { padding-top: 0; }
+.load a { position: relative; display: block; overflow: hidden; border-radius: var(--r3); background: var(--tint); }
+.load img { width: 100%; height: 100%; object-fit: cover; transition: scale .85s var(--ease); }
+.load a:hover img, .town:hover img, .post__pic:hover img { scale: 1.055; }
+.load a::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(0deg, rgba(5,29,52,.94), rgba(5,29,52,.62) 25%, transparent 76%);
 }
-.shot:first-child::after { background: linear-gradient(0deg, rgba(5,29,52,.95), transparent 58%); }
-.shot__t { position: absolute; left: 0; right: 64px; bottom: 0; z-index: 1; padding: clamp(18px, 2.1vw, 30px); color: #fff; }
-.shot h3 { color: #fff; font-size: clamp(22px, 1.9vw, 28px); letter-spacing: -.018em; line-height: 1.15; text-wrap: pretty; }
-.shot:first-child h3 { font-size: clamp(28px, 2.6vw, 38px); }
-.shot p { margin-top: 5px; font-size: 16px; }
-.shot > .i, .load .label .i {
+.load .label .i {
   width: 42px; height: 42px; padding: 10px;
   border-radius: 50%; background: #fff; color: var(--navy);
   rotate: -35deg; transition: rotate .3s var(--ease), color .3s, background-color .3s;
 }
-.shot > .i { position: absolute; right: 24px; bottom: 26px; z-index: 1; }
-.shot:hover > .i, .load a:hover .label .i { rotate: 0deg; color: #fff; background: var(--plum); }
+.load a:hover .label .i { rotate: 0deg; color: #fff; background: var(--plum); }
 
-/* ---------- Service gallery ---------- */
-.services { padding-top: 0; }
 .load { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: clamp(205px, 18.2vw, 268px); gap: 18px; }
 .load li { grid-column: span var(--s); }
 .load a { height: 100%; text-decoration: none; }
@@ -1056,8 +1061,7 @@ body:has(.book[open]) { overflow: hidden; }
   .rates tbody th, .rates td { padding-right: 18px; }
   .rates__t { font-size: 28px; }
   .load .label { padding: 16px; font-size: 19px; }
-  .load .label .i, .shot > .i { display: none; }
-  .shot__t { right: 0; }
+  .load .label .i { display: none; }
   .rev__n { flex-wrap: wrap; gap: 14px; }
   .steps li { grid-template-columns: 44px minmax(0, 1fr); }
   .steps img { grid-column: 2; max-width: 300px; aspect-ratio: 16 / 9; }
@@ -1070,9 +1074,12 @@ body:has(.book[open]) { overflow: hidden; }
 }
 
 @media (max-width: 900px) {
-  .trio { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 320px 252px; }
-  .shot:first-child { grid-row: auto; grid-column: 1 / -1; }
-  .shot h3 { font-size: 21px; }
+  .town { padding-bottom: 18px; border-radius: 24px; }
+  .town__p { border-radius: 15px; }
+  .town > .i { width: 54px; height: 54px; margin: -27px 8px 0 0; padding: 10px; border-width: 6px; }
+  .town h3 { margin: -10px 8px 0; }
+  .town p { gap: 10px; margin: 13px 8px 0; padding-top: 13px; font-size: 14px; }
+  .town b { font-size: 36px; }
   .shead--2, .rev, .how { grid-template-columns: minmax(0, 1fr); }
   .shead--2 h2 { max-width: 16ch; }
   .how__say { position: static; }
@@ -1128,12 +1135,16 @@ body:has(.book[open]) { overflow: hidden; }
   .heavy { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .heavy a { grid-template-columns: 124px minmax(0, 1fr); }
 
-  .trio { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: 220px; gap: 12px; }
-  .shot:first-child { grid-column: auto; }
-  .shot::after, .shot:first-child::after { background: linear-gradient(0deg, rgba(5,29,52,.95), rgba(5,29,52,.72) 34%, transparent 80%); }
-  .shot h3, .shot:first-child h3 { font-size: clamp(16px, 5.1vw, 25px); }
-  .shot__t { padding: 20px 18px 18px; }
-  .shot p { margin-top: 3px; font-size: clamp(14px, 4vw, 15.5px); }
+  /* City cards on phones: photo on the left, a plain arrow in the corner */
+  .towns { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .town { display: grid; grid-template-columns: clamp(80px, calc(40vw - 44px), 180px) minmax(0, 1fr); align-content: center; column-gap: 15px; padding: 9px 14px 9px 9px; }
+  .town__p { grid-row: 1 / 3; height: 100%; min-height: 138px; aspect-ratio: auto; }
+  .town > .i { position: absolute; right: 14px; top: 24px; width: 22px; height: 22px; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: var(--plum); }
+  .town h3 { align-self: end; margin: 6px 0 0; font-size: clamp(15.2px, 4.8vw, 23px); }
+  .town h3 span { font-size: 14.5px; }
+  .town p { align-self: start; margin: 11px 0 6px; padding-top: 11px; }
+  .town b { font-size: 34px; }
+
   .load { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(145px, 45vw, 240px); gap: 10px; }
   .load li { grid-column: auto; }
   .load li:last-child { grid-column: 1 / -1; }
@@ -1197,6 +1208,8 @@ body:has(.book[open]) { overflow: hidden; }
   .menu__foot { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 359px) {
+  .town p { gap: 8px; font-size: 13.4px; }
+  .town b { font-size: 31px; }
   .pop--loc { padding-inline: 16px; }
   .pop--loc a { gap: 8px; }
   .pop--loc a > span { font-size: 13.5px; }
